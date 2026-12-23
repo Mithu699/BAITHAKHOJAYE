@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baithak Ho Jaye</title>
+<meta name="claude:search" content="Website for Baithak Ho Jaye, a mountain-themed cafe. Opens on a hero of drifting snow particles that settle into a mountain, followed by the menu, about section and visit details. Warm chai tones on a night-blue hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0E1822;
+    --snow: #EEF4F8;
+    --frost: #9CC3D9;
+    --chai: #D8893A;
+    --cedar: #2B1F17;
+    --paper: #F4EEE4;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Manrope", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--cedar);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px clamp(20px, 5vw, 56px);
+    color: var(--snow);
+    transition: background 0.5s ease, backdrop-filter 0.5s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(14, 24, 34, 0.82);
+    backdrop-filter: blur(10px);
+    padding-block: 12px;
+  }
+  .brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; text-decoration: none; color: inherit; }
+  nav ul { display: flex; gap: clamp(16px, 3vw, 36px); list-style: none; }
+  nav a { color: inherit; text-decoration: none; font-size: 0.95rem; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+  nav a:hover, nav a:focus-visible { opacity: 1; color: var(--chai); outline: none; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh; height: 100svh; min-height: 560px;
+    background: radial-gradient(ellipse at 50% 0%, #1C2E40 0%, var(--night) 70%);
+    color: var(--snow);
+    overflow: hidden;
+  }
+  #snow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero-copy {
+    position: absolute; z-index: 2;
+    top: clamp(110px, 18vh, 170px); left: clamp(20px, 6vw, 80px);
+    max-width: min(520px, 90vw);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3.2rem, 8vw, 6.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 span { display: block; opacity: 0; transform: translateY(24px); animation: rise 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero h1 span:nth-child(2) { animation-delay: 0.15s; font-style: italic; color: var(--frost); }
+  .hero p.lede {
+    margin-top: 26px; font-size: 1.08rem; max-width: 36ch; color: #C9DCE8;
+    opacity: 0; animation: fade 1.4s ease 0.6s forwards;
+  }
+  .hero-actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: fade 1.4s ease 0.9s forwards; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    border: 1px solid var(--snow); color: var(--snow);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .btn.solid { background: var(--chai); border-color: var(--chai); color: var(--night); }
+  .btn:hover, .btn:focus-visible { background: var(--snow); color: var(--night); border-color: var(--snow); outline: none; }
+  .btn.solid:hover, .btn.solid:focus-visible { background: #E9A05A; border-color: #E9A05A; }
+
+  .scroll-hint {
+    position: absolute; z-index: 2; bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-size: 0.8rem; letter-spacing: 0.04em; color: var(--frost); opacity: 0;
+    animation: fade 1.2s ease 2.8s forwards;
+  }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* SECTIONS */
+  section { padding: clamp(80px, 12vw, 150px) clamp(20px, 6vw, 80px); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .about h2, .menu h2, .visit h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 120;
+  }
+  .about p { font-size: 1.05rem; color: #4A3B30; max-width: 52ch; }
+  .about p + p { margin-top: 16px; }
+
+  .menu { background: var(--cedar); color: var(--paper); }
+  .menu h2 { margin-bottom: clamp(40px, 6vw, 64px); }
+  .menu-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); row-gap: 44px; }
+  .dish { border-top: 1px solid rgba(244, 238, 228, 0.18); padding-top: 22px; }
+  .dish-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .dish h3 {
+    font-family: var(--serif); font-weight: 500; font-size: 1.5rem;
+    position: relative; cursor: default;
+  }
+  .dish h3::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
+    background: var(--chai); transition: width 0.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .dish:hover h3::after { width: 100%; }
+  .price { font-variant-numeric: tabular-nums; color: var(--chai); font-weight: 600; }
+  .dish p { margin-top: 6px; color: #CFC3B5; font-size: 0.98rem; max-width: 40ch; }
+
+  .feel { background: var(--paper); }
+  .feel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .feel-grid h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 10px; }
+  .feel-grid p { color: #4A3B30; font-size: 0.98rem; }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .visit { background: linear-gradient(180deg, var(--paper), #E9E1D2); }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .visit dl { display: grid; gap: 28px; }
+  .visit dt { font-size: 0.85rem; color: #7A6656; margin-bottom: 4px; }
+  .visit dd { font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; }
+  .visit .note { margin-top: 36px; color: #4A3B30; max-width: 40ch; }
+
+  footer {
+    background: var(--night); color: #9FB3C2; padding: 36px clamp(20px, 6vw, 80px);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.9rem;
+  }
+  footer strong { font-family: var(--serif); font-weight: 500; color: var(--snow); font-size: 1.05rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .about, .visit-grid { grid-template-columns: 1fr; }
+    .menu-list { grid-template-columns: 1fr; }
+    .feel-grid { grid-template-columns: 1fr; }
+    .hero-copy { top: 120px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--chai); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="topnav">
+  <a class="brand" href="#top">Baithak Ho Jaye</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="snow" aria-label="Animated snow particles forming a mountain" role="img"></canvas>
+  <div class="hero-copy">
+    <h1><span>Baithak</span><span>Ho Jaye</span></h1>
+    <p class="lede">A slow pour, a long conversation, and mountains outside the window. Pull up a chair.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="#menu">See the menu</a>
+      <a class="btn" href="#visit">Plan a visit</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section id="about" class="about">
+  <div class="reveal">
+    <h2>A cafe made for staying a little longer.</h2>
+  </div>
+  <div class="reveal">
+    <p>Baithak Ho Jaye is named for the feeling of a good sitting: no rush, no laptop-glare, just a warm cup and whoever you came with. We are built on the mountains, so the cups are warm, the corners are soft, and the windows look toward the snow line.</p>
+    <p>Everything here is made in small batches. The chai is simmered slowly, the coffee is roasted for depth, and the kitchen keeps things hearty for cold afternoons.</p>
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="wrap">
+    <h2 class="reveal">On the menu</h2>
+    <ul class="menu-list">
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Masala chai</h3><span class="price">₹60</span></div>
+        <p>Ginger, cardamom and clove, simmered slowly in milk.</p>
+      </li>
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Kashmiri kahwa</h3><span class="price">₹120</span></div>
+        <p>Green tea, saffron, cinnamon and crushed almonds.</p>
+      </li>
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Mountain filter coffee</h3><span class="price">₹90</span></div>
+        <p>Dark roast, served in a steel tumbler the way it should be.</p>
+      </li>
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Cinnamon hot chocolate</h3><span class="price">₹150</span></div>
+        <p>Thick, dark and a little bit of spice.</p>
+      </li>
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Pahadi maggi</h3><span class="price">₹110</span></div>
+        <p>Local herbs, a knob of butter and a squeeze of lime.</p>
+      </li>
+      <li class="dish reveal">
+        <div class="dish-head"><h3>Steamed momos</h3><span class="price">₹140</span></div>
+        <p>Paneer or chicken, with a sharp green chutney.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="feel">
+  <div class="wrap feel-grid">
+    <div class="reveal">
+      <h3>Slow service</h3>
+      <p>Nobody will hurry you out. Order a second cup whenever the conversation is still going.</p>
+    </div>
+    <div class="reveal">
+      <h3>Window seats</h3>
+      <p>The best tables face the peaks. Ask for one when you book, or just arrive early.</p>
+    </div>
+    <div class="reveal">
+      <h3>Board games</h3>
+      <p>Chess, carrom and a shelf of cards. Bring a friend or make one at the next table.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <h2>Come sit with us.</h2>
+      <p class="note">Walk-ins are always welcome. For groups of six or more, message us ahead so we can keep a table warm.</p>
+    </div>
+    <div class="reveal">
+      <dl>
+        <div>
+          <dt>Hours</dt>
+          <dd>Every day, 8 am to 10 pm</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>[Your street address, city]</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>[Your phone number]</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Baithak Ho Jaye</strong>
+  <span>© 2026. Warm cups, cold peaks.</span>
+</footer>
+
+<script>
+(() => {
+  /* ---------- Nav state ---------- */
+  const nav = document.getElementById('topnav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Scroll reveal ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = ((i % 3) * 90) + 'ms';
+    io.observe(el);
+  });
+
+  /* ---------- Snow mountain ---------- */
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width: 820px)').matches;
+  const MOUNTAIN_COUNT = reduce ? 2500 : (small ? 4500 : 9000);   // fewer particles on phones for smooth scrolling
+  const FLAKE_COUNT = reduce ? 40 : 160;
+
+  let W = 0, H = 0, dpr = 1;
+  let particles = [];
+  let flakes = [];
+  const mouse = { x: -9999, y: -9999 };
+  const startTime = performance.now();
+
+  // Peak shape as a fraction of height (0 = base, 1 = tallest peak)
+  function peakFrac(x) {
+    return 0.1
+      + 0.55 * Math.exp(-(((x - 0.5) / 0.16) ** 2))
+      + 0.3 * Math.exp(-(((x - 0.22) / 0.1) ** 2))
+      + 0.22 * Math.exp(-(((x - 0.8) / 0.12) ** 2))
+      + 0.02 * Math.sin(x * 40 + 2);
+  }
+  // Ridge line in screen pixels, for a given x in pixels
+  function ridgeY(px) {
+    const x = px / W;
+    return H * (0.97 - 0.72 * peakFrac(x));
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildMountain();
+    buildFlakes();
+  }
+
+  function buildMountain() {
+    const prev = particles;
+    particles = new Array(MOUNTAIN_COUNT);
+    for (let i = 0; i < MOUNTAIN_COUNT; i++) {
+      const tx = rand(0, W);
+      const top = ridgeY(tx);
+      // Bias density toward the surface so the silhouette reads crisply
+      const ty = top + Math.pow(Math.random(), 1.6) * (H - top);
+      const old = prev[i];
+      particles[i] = {
+        // Start where they were (resize) or scattered in the sky (first build)
+        sx: old ? old.x : rand(0, W),
+        sy: old ? old.y : rand(-H * 0.4, H * 0.3),
+        x: old ? old.x : 0,
+        y: old ? old.y : 0,
+        tx, ty,
+        delay: old ? 0 : rand(0, 1800),
+        dur: old ? 900 : rand(2200, 3800),
+        seed: Math.random() * Math.PI * 2,
+        size: rand(0.9, 1.9),
+        bright: rand(0.55, 1)
+      };
+      if (!old) { particles[i].x = particles[i].sx; particles[i].y = particles[i].sy; }
+    }
+  }
+
+  function buildFlakes() {
+    flakes = Array.from({ length: FLAKE_COUNT }, () => ({
+      x: rand(0, W), y: rand(0, H),
+      vy: rand(0.25, 0.7), vx: rand(-0.2, 0.2),
+      r: rand(0.6, 1.8), seed: Math.random() * 10
+    }));
+  }
+
+  function frame(now) {
+    const t = now - startTime;
+    ctx.clearRect(0, 0, W, H);
+
+    // Mountain particles
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const k = Math.min(1, Math.max(0, (t - p.delay) / p.dur));
+      const e = ease(k);
+      let x = p.sx + (p.tx - p.sx) * e;
+      let y = p.sy + (p.ty - p.sy) * e;
+
+      // Gentle shimmer once settled
+      const settle = k >= 1 ? 1 : e;
+      const sway = Math.sin(now * 0.0012 + p.seed) * 0.6 * settle;
+      x += sway;
+      y += Math.cos(now * 0.001 + p.seed) * 0.4 * settle;
+
+      // Cursor pushes nearby snow aside
+      const dx = x - mouse.x, dy = y - mouse.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 3600) {
+        const f = (1 - d2 / 3600) * 14;
+        const d = Math.sqrt(d2) || 1;
+        x += (dx / d) * f; y += (dy / d) * f;
+      }
+
+      p.x = x; p.y = y;
+      const twinkle = 0.75 + 0.25 * Math.sin(now * 0.002 + p.seed * 3);
+      const a = (0.25 + 0.75 * e) * p.bright * twinkle;
+      ctx.fillStyle = `rgba(238, 244, 248, ${a.toFixed(3)})`;
+      ctx.fillRect(x, y, p.size, p.size);
+    }
+
+    // Falling flakes over the scene
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(now * 0.0006 + f.seed) * 0.25;
+      if (f.y > H + 4) { f.y = -4; f.x = rand(0, W); }
+      if (f.x < -4) f.x = W + 4;
+      if (f.x > W + 4) f.x = -4;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(238, 244, 248, 0.7)';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  const hero = canvas.parentElement;
+  hero.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  });
+
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
